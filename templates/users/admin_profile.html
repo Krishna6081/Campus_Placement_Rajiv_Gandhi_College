@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Profile - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Admin Profile</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted">Name</label>
+                            <p class="h6">{{ admin.user.get_full_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted">Email</label>
+                            <p class="h6">{{ admin.user.email }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted">Department</label>
+                            <p class="h6">{{ admin.department|default:"Not specified" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted">Designation</label>
+                            <p class="h6">{{ admin.designation|default:"Not specified" }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="text-muted">Account Created</label>
+                            <p class="h6">{{ admin.created_at|date:"d M Y" }}</p>
+                        </div>
+                    </div>
+                    
+                    <a href="{% url 'dashboard:home' %}" class="btn btn-primary">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

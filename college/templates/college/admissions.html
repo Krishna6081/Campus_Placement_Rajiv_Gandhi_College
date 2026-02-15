@@ -1,0 +1,197 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block content %}
+<div class="college-section">
+    <div class="container">
+        <h1 class="section-title">Admissions</h1>
+        <p class="lead mb-5">Join Rajiv Gandhi College and embark on a journey of academic excellence in Computer
+            Science and Management.</p>
+
+        <!-- Admission Procedure -->
+        <div class="card card-hover shadow-sm mb-4">
+            <div class="card-body p-5">
+                <h3 class="mb-4"><i class="bi bi-list-ol text-primary"></i> Admission Procedure</h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                    style="width: 40px; height: 40px;">
+                                    <strong>1</strong>
+                                </div>
+                                <h5 class="mb-0">Fill Application Form</h5>
+                            </div>
+                            <p class="ms-5 text-muted">Visit the college office or download the application form from
+                                the website. Fill it completely with accurate information.</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                    style="width: 40px; height: 40px;">
+                                    <strong>2</strong>
+                                </div>
+                                <h5 class="mb-0">Submit Documents</h5>
+                            </div>
+                            <p class="ms-5 text-muted">Attach all required documents (see list below) along with the
+                                completed application form.</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                    style="width: 40px; height: 40px;">
+                                    <strong>3</strong>
+                                </div>
+                                <h5 class="mb-0">Verification</h5>
+                            </div>
+                            <p class="ms-5 text-muted">The admission office will verify your documents and check
+                                eligibility criteria.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                    style="width: 40px; height: 40px;">
+                                    <strong>4</strong>
+                                </div>
+                                <h5 class="mb-0">Fee Payment</h5>
+                            </div>
+                            <p class="ms-5 text-muted">Once approved, pay the admission fees at the college office or
+                                through online payment.</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                    style="width: 40px; height: 40px;">
+                                    <strong>5</strong>
+                                </div>
+                                <h5 class="mb-0">Confirmation</h5>
+                            </div>
+                            <p class="ms-5 text-muted">Receive your admission confirmation and student ID card. Attend
+                                the orientation program.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eligibility Criteria -->
+        <div class="card card-hover shadow-sm mb-4">
+            <div class="card-body p-5 bg-light">
+                <h3 class="mb-4"><i class="bi bi-clipboard-check text-success"></i> Eligibility Criteria</h3>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card border-primary h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">BCA</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 12th Pass
+                                        from any recognized board</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Minimum
+                                        45% aggregate</li>
+                                    <li class="mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Age: No
+                                        age limit</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card border-success h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">BCS</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 12th Pass
+                                        with Mathematics</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Minimum
+                                        45% aggregate</li>
+                                    <li class="mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Age: No
+                                        age limit</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card border-info h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">M.Sc. CS</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Bachelor's in Computer Science/IT</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Minimum
+                                        50% aggregate</li>
+                                    <li class="mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Entrance
+                                        exam (if applicable)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Required Documents -->
+        <div class="card card-hover shadow-sm">
+            <div class="card-body p-5">
+                <h3 class="mb-4"><i class="bi bi-file-earmark-text text-warning"></i> Required Documents</h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> 10th
+                                Marksheet (Attested Copy)</li>
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> 12th
+                                Marksheet (Attested Copy)</li>
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> Graduation
+                                Marksheet (for M.Sc. applicants)</li>
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> Transfer
+                                Certificate</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> Migration
+                                Certificate (if applicable)</li>
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> Aadhar
+                                Card/ID Proof</li>
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> Caste
+                                Certificate (if applicable)</li>
+                            <li class="list-group-item"><i class="bi bi-file-earmark me-2 text-primary"></i> Passport
+                                Size Photos (4 copies)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-4 mb-0">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <strong>Note:</strong> All documents should be self-attested. Original documents must be shown at
+                    the time of verification.
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center mt-5">
+            <h4>Ready to Join?</h4>
+            <p class="text-muted mb-4">For more information, visit our office or contact us.</p>
+            <a href="{% url 'college:contact' %}" class="btn btn-college-primary btn-lg">
+                <i class="bi bi-telephone-fill me-2"></i> Contact Admissions Office
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

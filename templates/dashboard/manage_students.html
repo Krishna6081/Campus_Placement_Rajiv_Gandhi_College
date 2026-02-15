@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Students - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 mt-4">Manage Students</h1>
+    
+    <!-- Filters -->
+    <div class="card mb-4 p-3">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Branch</label>
+                <select name="branch" class="form-select">
+                    <option value="">All Branches</option>
+                    {% for code, name in branches %}
+                        <option value="{{ code }}" {% if current_branch == code %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Placement Status</label>
+                <select name="placed" class="form-select">
+                    <option value="">All Students</option>
+                    <option value="true" {% if current_placed == 'true' %}selected{% endif %}>Placed</option>
+                    <option value="false" {% if current_placed == 'false' %}selected{% endif %}>Not Placed</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+            <div class="col-md-2 text-end">
+                <a href="{% url 'dashboard:manage_students' %}" class="btn btn-outline-secondary w-100">Reset</a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Students Table -->
+    {% if students %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll No</th>
+                        <th>Email</th>
+                        <th>Branch</th>
+                        <th>CGPA</th>
+                        <th>Status</th>
+                        <th>Applications</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>
+                                <strong>{{ student.user.get_full_name }}</strong>
+                            </td>
+                            <td>{{ student.roll_no }}</td>
+                            <td>{{ student.user.email }}</td>
+                            <td>{{ student.get_branch_display }}</td>
+                            <td>
+                                <span class="badge bg-{% if student.cgpa >= 8 %}success{% elif student.cgpa >= 7 %}warning{% else %}secondary{% endif %}">
+                                    {{ student.cgpa }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if student.placed %}
+                                    <span class="badge bg-success">Placed</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Not Placed</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ student.applications.count }}</td>
+                            <td>
+                                <a href="{% url 'admin:users_studentprofile_change' student.id %}" class="btn btn-sm btn-outline-primary" target="_blank">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <h5>No students found</h5>
+            <p class="text-muted">Try adjusting your filter criteria</p>
+        </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="{% url 'dashboard:home' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

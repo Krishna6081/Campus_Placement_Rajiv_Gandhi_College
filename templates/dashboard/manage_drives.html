@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Drives - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 mt-4">Manage Job Drives</h1>
+    
+    <!-- Filters -->
+    <div class="card mb-4 p-3">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Drives</option>
+                    {% for status_code, status_name in status_choices %}
+                        <option value="{{ status_code }}" {% if current_status == status_code %}selected{% endif %}>{{ status_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Company</label>
+                <input type="text" name="company" class="form-control" placeholder="Search company" value="{{ current_company }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+            <div class="col-md-2 text-end">
+                <a href="{% url 'dashboard:manage_drives' %}" class="btn btn-outline-secondary w-100">Reset</a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Create Drive Button -->
+    <div class="mb-3">
+        <a href="{% url 'jobs:create_drive' %}" class="btn btn-success">+ Create New Drive</a>
+    </div>
+    
+    <!-- Drives Table -->
+    {% if drives %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Status</th>
+                        <th>Drive Date</th>
+                        <th>Applications</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for drive in drives %}
+                        <tr>
+                            <td>
+                                <strong>{{ drive.company_name }}</strong>
+                            </td>
+                            <td>{{ drive.job_title }}</td>
+                            <td>{{ drive.location }}</td>
+                            <td>{{ drive.salary }}</td>
+                            <td>
+                                <span class="badge bg-{% if drive.status == 'upcoming' %}info{% elif drive.status == 'ongoing' %}success{% else %}secondary{% endif %}">
+                                    {{ drive.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ drive.drive_date|date:"d M Y" }}</td>
+                            <td>
+                                <a href="{% url 'applications:manage_applications' drive_id=drive.id %}" class="badge bg-primary text-decoration-none">
+                                    {{ drive.applications.count }} apps
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{% url 'applications:manage_applications' drive_id=drive.id %}" class="btn btn-sm btn-primary">Manage</a>
+                                <a href="{% url 'dashboard:drive_statistics' pk=drive.id %}" class="btn btn-sm btn-info">Statistics</a>
+                                <a href="{% url 'jobs:edit_drive' pk=drive.id %}" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="{% url 'jobs:delete_drive' pk=drive.id %}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <h5>No drives found</h5>
+            <p class="text-muted mb-3">Try adjusting your filter criteria or create a new drive</p>
+            <a href="{% url 'jobs:create_drive' %}" class="btn btn-primary">Create First Drive</a>
+        </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="{% url 'dashboard:home' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Student Info - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Update Student Information</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Educational Background Section -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-mortarboard-fill text-success"></i>
+                                Educational Background</h5>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="percentage_10th" class="form-label">10th Class Percentage</label>
+                                    <input type="number" step="0.01" class="form-control" id="percentage_10th"
+                                        name="percentage_10th" value="{{ student.percentage_10th|default:'' }}"
+                                        placeholder="e.g., 85.5">
+                                    <small class="text-muted">Enter your 10th grade percentage</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="percentage_12th" class="form-label">12th Class Percentage</label>
+                                    <input type="number" step="0.01" class="form-control" id="percentage_12th"
+                                        name="percentage_12th" value="{{ student.percentage_12th|default:'' }}"
+                                        placeholder="e.g., 88.0">
+                                    <small class="text-muted">Enter your 12th grade percentage</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="year_of_passing" class="form-label">Year of Passing (Graduation)</label>
+                                    <input type="number" class="form-control" id="year_of_passing"
+                                        name="year_of_passing" value="{{ student.year_of_passing|default:'' }}"
+                                        placeholder="e.g., 2024">
+                                    <small class="text-muted">Expected graduation year</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills & Certifications Section -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-tools text-info"></i> Skills &
+                                Certifications</h5>
+                            <div class="mb-3">
+                                <label for="skills" class="form-label">Technical Skills</label>
+                                <input type="text" class="form-control" id="skills" name="skills"
+                                    value="{{ student.skills|default:'' }}"
+                                    placeholder="e.g., Python, Django, JavaScript, React">
+                                <small class="text-muted">Enter skills separated by commas. They will appear as
+                                    badges.</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="certifications" class="form-label">Certifications</label>
+                                <textarea class="form-control" id="certifications" name="certifications" rows="3"
+                                    placeholder="List your certifications, one per line">{{ student.certifications|default:'' }}</textarea>
+                                <small class="text-muted">e.g., AWS Certified Developer, Google Cloud Professional,
+                                    etc.</small>
+                            </div>
+                        </div>
+
+                        <!-- Experience & Activities Section -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-briefcase-fill text-warning"></i>
+                                Experience & Activities</h5>
+                            <div class="mb-3">
+                                <label for="internship_experience" class="form-label">Internship Experience</label>
+                                <textarea class="form-control" id="internship_experience" name="internship_experience"
+                                    rows="4"
+                                    placeholder="Describe your internship experiences">{{ student.internship_experience|default:'' }}</textarea>
+                                <small class="text-muted">Include company name, duration, role, and key
+                                    responsibilities</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="hobbies" class="form-label">Hobbies & Interests</label>
+                                <textarea class="form-control" id="hobbies" name="hobbies" rows="3"
+                                    placeholder="Your hobbies and interests">{{ student.hobbies|default:'' }}</textarea>
+                                <small class="text-muted">e.g., Reading, Sports, Music, Photography, etc.</small>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Save Changes
+                            </button>
+                            <a href="{% url 'users:student_info' %}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Help Card -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="bi bi-info-circle"></i> Tips for Filling Information</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0 small">
+                        <li><strong>Skills:</strong> List technical skills separated by commas. Be specific (e.g.,
+                            "Python, Django REST Framework" instead of just "Programming")</li>
+                        <li><strong>Certifications:</strong> Include the full name and issuing organization</li>
+                        <li><strong>Internships:</strong> Mention company name, duration, your role, and 2-3 key
+                            achievements</li>
+                        <li><strong>Hobbies:</strong> Include activities that might interest employers or show
+                            personality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

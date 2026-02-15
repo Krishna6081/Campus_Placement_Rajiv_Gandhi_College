@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<!-- Hero Section: full-width background image with dark overlay -->
+<section class="hero-section" aria-label="Hero">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-60 py-5">
+            <div class="col-lg-7">
+                <h1 class="hero-title display-4 fw-bold mb-3">Welcome to Campus Placement Portal</h1>
+                <p class="hero-lead lead mb-4">
+                    Find your dream job with our comprehensive placement portal.
+                    Browse job listings, apply for positions, and track your applications all in one place.
+                </p>
+                {% if not user.is_authenticated %}
+                    <div class="d-grid gap-2 d-sm-flex">
+                        <a href="{% url 'users:student_signup' %}" class="btn btn-primary btn-lg">Student Signup</a>
+                        <a href="{% url 'users:admin_signup' %}" class="btn btn-outline-light btn-lg">Admin Signup</a>
+                    </div>
+                    <p class="hero-text mt-3">Already have an account? <a href="{% url 'users:login' %}" class="hero-link">Login here</a></p>
+                {% else %}
+                    <div class="d-grid gap-2 d-sm-flex">
+                        <a href="{% url 'jobs:job_list' %}" class="btn btn-primary btn-lg">Browse Jobs</a>
+                        {% if user_is_student %}
+                            <a href="{% url 'applications:my_applications' %}" class="btn btn-outline-light btn-lg">My Applications</a>
+                        {% elif user_is_admin %}
+                            <a href="{% url 'dashboard:home' %}" class="btn btn-outline-light btn-lg">Go to Dashboard</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block">
+                <div class="hero-visual rounded-3 overflow-hidden shadow-lg img-hover-zoom-wrap">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Team collaboration" class="img-fluid rounded-3" loading="lazy" width="500" height="333">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Features Section -->
+    <section class="features-section py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 card-hover-lift">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-img-wrap mb-3">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=120&q=80" alt="Browse jobs" class="rounded-3 img-hover-zoom" width="80" height="80" loading="lazy" style="object-fit: cover;">
+                        </div>
+                        <h5>Browse Jobs</h5>
+                        <p class="text-muted small mb-0">Explore job listings from top companies with detailed information about roles, salary, and eligibility.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 card-hover-lift">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-img-wrap mb-3">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=120&q=80" alt="Easy application" class="rounded-3 img-hover-zoom" width="80" height="80" loading="lazy" style="object-fit: cover;">
+                        </div>
+                        <h5>Easy Application</h5>
+                        <p class="text-muted small mb-0">Apply for jobs with a single click. Track all your applications in one place with real-time status updates.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 card-hover-lift">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-img-wrap mb-3">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=120&q=80" alt="Track progress" class="rounded-3 img-hover-zoom" width="80" height="80" loading="lazy" style="object-fit: cover;">
+                        </div>
+                        <h5>Track Progress</h5>
+                        <p class="text-muted small mb-0">Monitor your placement progress with detailed statistics and insights about your applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    {% if not user.is_authenticated %}
+    <section class="py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Ready to find your next opportunity?</h2>
+                <p class="lead text-muted mb-4">
+                    Sign up today to access exclusive job listings and apply for positions at top companies.
+                </p>
+                <a href="{% url 'jobs:job_list' %}" class="btn btn-primary btn-lg">Browse All Jobs</a>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

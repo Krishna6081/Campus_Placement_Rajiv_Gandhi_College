@@ -1,0 +1,97 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block content %}
+<div class="college-section">
+    <div class="container">
+        <h1 class="section-title">Contact Us</h1>
+        <p class="lead mb-5">Get in touch with us for any queries or information</p>
+
+        <div class="row">
+            <!-- Contact Information -->
+            <div class="col-lg-4 mb-4">
+                <div class="card card-hover shadow-sm border-0 h-100">
+                    <div class="card-body p-4">
+                        <h4 class="mb-4"><i class="bi bi-info-circle text-primary"></i> Contact Information</h4>
+
+                        <div class="mb-4">
+                            <h6 class="text-muted mb-2"><i class="bi bi-geo-alt-fill me-2 text-danger"></i> Address</h6>
+                            <p class="mb-0">Rajiv Gandhi College<br>
+                                Vidyut Nagar, Nanded – 431 605<br>
+                                Maharashtra, India</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-muted mb-2"><i class="bi bi-telephone-fill me-2 text-success"></i> Phone
+                            </h6>
+                            <p class="mb-0"><a href="tel:+919876543210" class="text-decoration-none">+91 98765 43210</a>
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-muted mb-2"><i class="bi bi-envelope-fill me-2 text-primary"></i> Email</h6>
+                            <p class="mb-0"><a href="mailto:info@rgcnanded.in"
+                                    class="text-decoration-none">info@rgcnanded.in</a></p>
+                        </div>
+
+                        <div>
+                            <h6 class="text-muted mb-2"><i class="bi bi-globe me-2 text-info"></i> Website</h6>
+                            <p class="mb-0"><a href="https://rgcnanded.in" target="_blank"
+                                    class="text-decoration-none">rgcnanded.in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="mb-4"><i class="bi bi-send text-primary"></i> Send Us a Message</h4>
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="id_name" class="form-label">Your Name</label>
+                                {{ form.name }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_email" class="form-label">Your Email</label>
+                                {{ form.email }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_message" class="form-label">Message</label>
+                                {{ form.message }}
+                            </div>
+
+                            <button type="submit" class="btn btn-college-primary">
+                                <i class="bi bi-send me-2"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Map -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+                        <h4 class="p-4 mb-0"><i class="bi bi-map text-primary"></i> Find Us on Map</h4>
+                        <div class="ratio ratio-21x9">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.9!2d77.3!3d19.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA5JzAwLjAiTiA3N8KwMTgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                                loading="lazy" style="border:0;" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

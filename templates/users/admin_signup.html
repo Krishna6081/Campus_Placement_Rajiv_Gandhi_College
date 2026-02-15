@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Admin Signup - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow mt-5">
+                <div class="card-body p-5">
+                    <h3 class="card-title text-center mb-4">Admin/TPO Registration</h3>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {{ form|crispy }}
+                        
+                        <div class="form-group mb-3">
+                            <label class="form-label fw-bold">Admin Details</label>
+                            {{ admin_form|crispy }}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                    
+                    <hr class="my-4">
+                    <p class="text-center text-muted">
+                        Already have an account? <a href="{% url 'users:login' %}">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

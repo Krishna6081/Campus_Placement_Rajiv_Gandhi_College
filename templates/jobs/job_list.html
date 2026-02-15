@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Jobs - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 mt-4">Available Jobs & Drives</h1>
+    
+    <!-- Search and Filters -->
+    <div class="card mb-4 p-4">
+        <h5 class="mb-3">Search & Filter</h5>
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control" placeholder="Search by company or job title"
+                       value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="location" class="form-control" placeholder="Filter by location"
+                       value="{{ request.GET.location }}">
+            </div>
+            <div class="col-md-3">
+                <select name="job_type" class="form-select">
+                    <option value="">All Types</option>
+                    <option value="full-time" {% if request.GET.job_type == 'full-time' %}selected{% endif %}>Full Time</option>
+                    <option value="internship" {% if request.GET.job_type == 'internship' %}selected{% endif %}>Internship</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Job Listings -->
+    <div class="row">
+        {% if drives %}
+            {% for drive in drives %}
+                <div class="col-md-6 mb-4">
+                    <div class="card job-card h-100 shadow-sm">
+                        <div class="job-card-img-wrap rounded-top overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Corporate recruitment" class="job-card-thumb img-hover-zoom" loading="lazy" width="600" height="240">
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h5 class="card-title mb-1">{{ drive.company_name }}</h5>
+                                    <p class="text-muted mb-2">{{ drive.job_title }}</p>
+                                </div>
+                                <span class="badge bg-{% if drive.status == 'upcoming' %}info{% elif drive.status == 'ongoing' %}success{% else %}secondary{% endif %}">
+                                    {{ drive.get_status_display }}
+                                </span>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt"></i> {{ drive.location }} |
+                                    <i class="bi bi-briefcase"></i> {{ drive.get_job_type_display }}
+                                </small>
+                            </div>
+                            <p class="mb-2">
+                                <strong>Salary:</strong> {{ drive.salary }}<br>
+                                <strong>Min CGPA:</strong> {{ drive.eligibility_cgpa }}<br>
+                                <strong>Drive Date:</strong> {{ drive.drive_date|date:"d M Y" }}
+                            </p>
+                            <p class="card-text text-muted">{{ drive.description|truncatewords:20 }}</p>
+                            <div class="mt-3 d-flex flex-wrap gap-2 align-items-center">
+                                {% if user.is_authenticated and user_is_student %}
+                                    {% if drive.id in user_applied_jobs %}
+                                        <span class="badge bg-success">✓ Applied</span>
+                                    {% elif drive.id in user_eligible_jobs %}
+                                        <form method="post" action="{% url 'applications:apply_for_job' pk=drive.id %}" class="d-inline" onsubmit="return confirm('Apply for this job?');">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-primary">Apply Now</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="badge bg-warning">Not Eligible</span>
+                                    {% endif %}
+                                {% else %}
+                                    <a href="{% url 'users:login' %}" class="btn btn-sm btn-primary">Login to Apply</a>
+                                {% endif %}
+                                <a href="{% url 'jobs:job_detail' pk=drive.id %}" class="btn btn-sm btn-outline-secondary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center py-5">
+                    <h5>No jobs found</h5>
+                    <p class="text-muted">Try adjusting your search or filter criteria</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Admin Create Drive Button -->
+    {% if user.is_authenticated and user_is_admin %}
+        <div class="mt-4 text-center">
+            <a href="{% url 'jobs:create_drive' %}" class="btn btn-success btn-lg">
+                + Create New Drive
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

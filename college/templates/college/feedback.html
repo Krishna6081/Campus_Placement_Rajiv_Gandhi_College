@@ -1,0 +1,96 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block content %}
+<div class="college-section">
+    <div class="container">
+        <h1 class="section-title">Feedback</h1>
+        <p class="lead mb-5">We value your feedback! Share your thoughts and experiences with us.</p>
+
+        <div class="row">
+            <!-- Feedback Form -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="mb-4"><i class="bi bi-chat-square-text text-primary"></i> Submit Your Feedback</h4>
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="id_name" class="form-label">Your Name</label>
+                                {{ form.name }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_email" class="form-label">Your Email</label>
+                                {{ form.email }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Rating</label>
+                                <div class="d-flex gap-3">
+                                    {% for choice in form.rating %}
+                                    <div class="form-check">
+                                        {{ choice.tag }}
+                                        <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                            {% for i in "12345" %}
+                                            {% if forloop.counter <= choice.choice_value|add:0 %} <i
+                                                class="bi bi-star-fill text-warning"></i>
+                                                {% endif %}
+                                                {% endfor %}
+                                        </label>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_message" class="form-label">Your Feedback</label>
+                                {{ form.message }}
+                            </div>
+
+                            <button type="submit" class="btn btn-college-primary">
+                                <i class="bi bi-send me-2"></i> Submit Feedback
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="col-lg-6">
+                <h4 class="mb-4"><i class="bi bi-chat-quote text-success"></i> What People Say</h4>
+
+                {% if testimonials %}
+                {% for feedback in testimonials %}
+                <div class="card card-hover shadow-sm border-0 mb-3">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-0">{{ feedback.name }}</h6>
+                                <small class="text-muted">{{ feedback.submitted_at|date:"M d, Y" }}</small>
+                            </div>
+                            <div>
+                                {% for i in feedback.get_star_range %}
+                                <i class="bi bi-star-fill text-warning"></i>
+                                {% endfor %}
+                                {% for i in feedback.get_empty_star_range %}
+                                <i class="bi bi-star text-muted"></i>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <p class="mb-0 text-muted fst-italic">"{{ feedback.message }}"</p>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i> Be the first to share your feedback!
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

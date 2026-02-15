@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus Placement Portal{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- College Header + Nav (scrolls with page) -->
+    <div class="college-header-nav-wrapper">
+        <header class="college-header">
+            <div class="container-fluid">
+                <div class="row align-items-center py-2 py-md-3">
+                    <div class="col-12 col-md-auto text-center text-md-start mb-2 mb-md-0">
+                        <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                            <div class="college-logo-placeholder">
+                                <i class="bi bi-building" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <p class="college-header-tagline mb-0 small">Prabhavati Shikshan Prasarak Mandal's</p>
+                                <h1 class="college-header-title mb-0">Rajiv Gandhi College</h1>
+                                <p class="college-header-subtitle mb-0">of Computer Science &amp; Management</p>
+                                <p class="college-header-code mb-0 small">D.T.E. Code 02735</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md text-center text-md-end college-header-meta">
+                        <p class="mb-1 small"><i class="bi bi-geo-alt-fill me-1"></i> Vidyut Nagar, Nanded – 431 605
+                            (M.S.)</p>
+                        <p class="mb-1 small">Recognised by Govt. of Maharashtra &amp; Affiliated to S.R.T.M.
+                            University, Nanded</p>
+                        <p class="mb-0 small"><i class="bi bi-globe me-1"></i> <a href="https://rgcnanded.in/"
+                                target="_blank" rel="noopener noreferrer" class="college-header-link">rgcnanded.in</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <strong>🎓 Campus Placement Portal</strong>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="collegeDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                College
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'college:home' %}"><i
+                                            class="bi bi-house-fill me-2"></i>Home</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:about' %}"><i
+                                            class="bi bi-info-circle-fill me-2"></i>About</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:programs' %}"><i
+                                            class="bi bi-book-fill me-2"></i>Programs</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:admissions' %}"><i
+                                            class="bi bi-clipboard-check me-2"></i>Admissions</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:faculty' %}"><i
+                                            class="bi bi-people-fill me-2"></i>Faculty</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:facilities' %}"><i
+                                            class="bi bi-building me-2"></i>Facilities</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:gallery' %}"><i
+                                            class="bi bi-images me-2"></i>Gallery</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'college:contact' %}"><i
+                                            class="bi bi-telephone-fill me-2"></i>Contact</a></li>
+                                <li><a class="dropdown-item" href="{% url 'college:feedback' %}"><i
+                                            class="bi bi-chat-fill me-2"></i>Feedback</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'jobs:job_list' %}">Jobs</a>
+                        </li>
+
+                        {% if user.is_authenticated %}
+                        {% if user_is_student %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'applications:my_applications' %}">My Applications</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:student_info' %}">Student Info</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:student_profile' %}">My Profile</a>
+                        </li>
+                        {% elif user_is_admin %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'dashboard:home' %}">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'dashboard:manage_students' %}">Students</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'dashboard:manage_drives' %}">Drives</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:admin_profile' %}">Profile</a>
+                        </li>
+                        {% endif %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:logout' %}">Logout</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:login' %}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:student_signup' %}">Student Signup</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:admin_signup' %}">Admin Signup</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+            role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- College Footer -->
+    <footer class="college-footer mt-5">
+        <div class="container">
+            <div class="row g-4 py-4">
+                <div class="col-lg-4">
+                    <h5 class="college-footer-heading">About</h5>
+                    <p class="college-footer-text small">Rajiv Gandhi College, Nanded (of Computer Science &amp;
+                        Management) is recognised by the Government of Maharashtra and affiliated to Swami Ramanand
+                        Teerth Marathwada University, Nanded. The institution focuses on quality education in IT,
+                        Management and allied fields.</p>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="college-footer-heading">Quick Links</h5>
+                    <ul class="college-footer-links list-unstyled small">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'college_info' %}">College Info</a></li>
+                        <li><a href="{% url 'jobs:job_list' %}">Jobs</a></li>
+                        <li><a href="https://rgcnanded.in/" target="_blank" rel="noopener noreferrer">Official
+                                Website</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="college-footer-heading">Contact</h5>
+                    <ul class="college-footer-text list-unstyled small mb-0">
+                        <li><i class="bi bi-geo-alt me-2"></i> Vidyut Nagar, Nanded – 431 605 (M.S.)</li>
+                        <li><i class="bi bi-globe me-2"></i> <a href="https://rgcnanded.in/" target="_blank"
+                                rel="noopener noreferrer" class="college-footer-link">rgcnanded.in</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 text-lg-end">
+                    <h5 class="college-footer-heading">Campus Placement Portal</h5>
+                    <p class="college-footer-text small mb-0">Placement cell portal for students and recruiters.</p>
+                </div>
+            </div>
+            <div class="college-footer-bottom py-3 text-center small">
+                <p class="mb-0">&copy; {% now "Y" %} Rajiv Gandhi College, Nanded. Campus Placement Portal. All rights
+                    reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

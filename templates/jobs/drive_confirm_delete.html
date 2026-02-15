@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Drive - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-5">
+            <div class="card shadow mt-5 border-danger">
+                <div class="card-body p-5 text-center">
+                    <h3 class="text-danger mb-3">⚠️ Delete Drive</h3>
+                    
+                    <p class="text-muted mb-4">
+                        Are you sure you want to delete the drive for 
+                        <strong>{{ drive.company_name }}</strong> - 
+                        <strong>{{ drive.job_title }}</strong>?
+                    </p>
+                    
+                    <p class="text-danger small">
+                        <strong>Warning:</strong> This action will also delete all related applications.
+                    </p>
+                    
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger w-100 mb-2">Delete Drive</button>
+                        <a href="{% url 'dashboard:manage_drives' %}" class="btn btn-secondary w-100">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

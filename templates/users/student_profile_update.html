@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Update Profile - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Update Student Profile</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Profile Photo -->
+                        <h6 class="mb-3 text-primary"><i class="bi bi-image"></i> Profile Photo</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                {{ form.profile_photo|as_crispy_field }}
+                                {% if student.profile_photo %}
+                                <div class="mt-2">
+                                    <img src="{{ student.profile_photo.url }}" class="rounded img-thumbnail"
+                                        style="max-width: 200px;" alt="Current Photo">
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Personal Information -->
+                        <h6 class="mb-3 text-primary"><i class="bi bi-person"></i> Personal Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.first_name|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.last_name|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.email|as_crispy_field }}
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.date_of_birth|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.mobile_number|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.phone|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.address|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Academic Information -->
+                        <h6 class="mb-3 text-success"><i class="bi bi-mortarboard"></i> Academic Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.college|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.branch|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.roll_no|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.year_of_passing|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                {{ form.percentage_10th|as_crispy_field }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.percentage_12th|as_crispy_field }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.cgpa|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Skills & Experience -->
+                        <h6 class="mb-3 text-info"><i class="bi bi-tools"></i> Skills & Experience</h6>
+                        <div class="mb-3">
+                            {{ form.skills|as_crispy_field }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.hobbies|as_crispy_field }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.certifications|as_crispy_field }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.internship_experience|as_crispy_field }}
+                        </div>
+
+                        <hr>
+
+                        <!-- Documents -->
+                        <h6 class="mb-3 text-warning"><i class="bi bi-file-earmark"></i> Resume</h6>
+                        <div class="mb-3">
+                            {{ form.resume|as_crispy_field }}
+                            {% if student.resume %}
+                            <small class="text-muted d-block mt-2">
+                                Current: <a href="{{ student.resume.url }}" target="_blank">View current resume</a>
+                            </small>
+                            {% endif %}
+                        </div>
+
+                        <hr>
+
+                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-start">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle"></i> Update Profile
+                            </button>
+                            <a href="{% url 'users:student_profile' %}" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

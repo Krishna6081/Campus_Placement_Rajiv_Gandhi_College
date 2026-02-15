@@ -1,0 +1,182 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block content %}
+<div class="college-section">
+    <div class="container">
+        <h1 class="section-title">Academic Programs</h1>
+        <p class="lead mb-5">Rajiv Gandhi College offers quality education in Computer Science and Management. Explore
+            our programs below:</p>
+
+        {% if programs %}
+        <div class="row g-4">
+            {% for program in programs %}
+            <div class="col-md-4">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-header text-white text-center py-4"
+                        style="background: linear-gradient(135deg, #003366 0%, #0066cc 100%);">
+                        <h3 class="mb-0">{{ program.get_name_display }}</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">{{ program.full_name }}</h5>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clock-fill me-1"></i> Duration</small>
+                            <p class="mb-0 fw-bold">{{ program.duration }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clipboard-check me-1"></i> Eligibility</small>
+                            <p class="mb-0">{{ program.eligibility|linebreaks }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Overview</small>
+                            <p class="mb-0">{{ program.overview }}</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <small class="text-muted"><i class="bi bi-briefcase-fill me-1"></i> Career
+                                Opportunities</small>
+                            <p class="mb-0">{{ program.career_opportunities }}</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light border-0">
+                        <a href="{% url 'college:admissions' %}" class="btn btn-college-primary w-100">
+                            <i class="bi bi-arrow-right-circle me-1"></i> Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Default Programs (if not in database) -->
+        <div class="row g-4">
+            <!-- BCA -->
+            <div class="col-md-4">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-header text-white text-center py-4"
+                        style="background: linear-gradient(135deg, #003366 0%, #0066cc 100%);">
+                        <h3 class="mb-0">BCA</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">Bachelor of Computer Applications</h5>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clock-fill me-1"></i> Duration</small>
+                            <p class="mb-0 fw-bold">3 Years (6 Semesters)</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clipboard-check me-1"></i> Eligibility</small>
+                            <p class="mb-0">12th Pass from any recognized board</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Overview</small>
+                            <p class="mb-0">A comprehensive program covering programming, database management, web
+                                development, and software engineering.</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <small class="text-muted"><i class="bi bi-briefcase-fill me-1"></i> Career
+                                Opportunities</small>
+                            <p class="mb-0">Software Developer, Web Developer, Database Administrator, System Analyst,
+                                IT Consultant</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light border-0">
+                        <a href="{% url 'college:admissions' %}" class="btn btn-college-primary w-100">
+                            <i class="bi bi-arrow-right-circle me-1"></i> Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BCS -->
+            <div class="col-md-4">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-header text-white text-center py-4"
+                        style="background: linear-gradient(135deg, #003366 0%, #0066cc 100%);">
+                        <h3 class="mb-0">BCS</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">Bachelor of Computer Science</h5>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clock-fill me-1"></i> Duration</small>
+                            <p class="mb-0 fw-bold">3 Years (6 Semesters)</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clipboard-check me-1"></i> Eligibility</small>
+                            <p class="mb-0">12th Pass with Mathematics</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Overview</small>
+                            <p class="mb-0">Focused on computer science fundamentals, algorithms, data structures, and
+                                modern programming paradigms.</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <small class="text-muted"><i class="bi bi-briefcase-fill me-1"></i> Career
+                                Opportunities</small>
+                            <p class="mb-0">Software Engineer, Backend Developer, DevOps Engineer, Data Scientist,
+                                Research Analyst</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light border-0">
+                        <a href="{% url 'college:admissions' %}" class="btn btn-college-primary w-100">
+                            <i class="bi bi-arrow-right-circle me-1"></i> Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MSc CS -->
+            <div class="col-md-4">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-header text-white text-center py-4"
+                        style="background: linear-gradient(135deg, #003366 0%, #0066cc 100%);">
+                        <h3 class="mb-0">M.Sc. CS</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">Master of Science in Computer Science</h5>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clock-fill me-1"></i> Duration</small>
+                            <p class="mb-0 fw-bold">2 Years (4 Semesters)</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-clipboard-check me-1"></i> Eligibility</small>
+                            <p class="mb-0">Bachelor's degree in Computer Science or related field</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Overview</small>
+                            <p class="mb-0">Advanced study in specialized areas like AI, Machine Learning, Data Science,
+                                and Cloud Computing.</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <small class="text-muted"><i class="bi bi-briefcase-fill me-1"></i> Career
+                                Opportunities</small>
+                            <p class="mb-0">Senior Software Engineer, Data Scientist, AI/ML Engineer, Research
+                                Scientist, Technical Architect</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light border-0">
+                        <a href="{% url 'college:admissions' %}" class="btn btn-college-primary w-100">
+                            <i class="bi bi-arrow-right-circle me-1"></i> Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

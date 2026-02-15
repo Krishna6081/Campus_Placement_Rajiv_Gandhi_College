@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="dashboard-header-bg rounded-3 p-4 mb-4">
+        <h1 class="mb-0 fw-bold text-white">Admin Dashboard</h1>
+        <p class="text-white-50 small mb-0 mt-1">Overview of placement drives and applications</p>
+    </div>
+
+    <!-- Key Statistics -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card card-stats h-100 card-hover-lift">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-img-wrap me-3">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=96&q=80" alt="Drives"
+                            class="stat-card-img rounded-3 img-hover-zoom" loading="lazy" width="56" height="56">
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-0 text-uppercase small fw-600">Total Drives</h6>
+                        <h3 class="mb-0 fw-bold" style="color: var(--primary);">{{ total_drives }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card card-stats h-100 card-hover-lift">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-img-wrap me-3 bg-light rounded-3 d-flex align-items-center justify-content-center"
+                        style="width: 56px; height: 56px;">
+                        <i class="bi bi-people-fill text-secondary" style="font-size: 2rem;"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-0 text-uppercase small fw-600">Total Students</h6>
+                        <h3 class="mb-0 fw-bold" style="color: var(--secondary);">{{ total_students }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card card-stats h-100 card-hover-lift">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-img-wrap me-3">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=96&q=80"
+                            alt="Applications" class="stat-card-img rounded-3 img-hover-zoom" loading="lazy" width="56"
+                            height="56">
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-0 text-uppercase small fw-600">Total Applications</h6>
+                        <h3 class="mb-0 fw-bold" style="color: var(--accent);">{{ total_applications }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card card-stats h-100 card-hover-lift">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-img-wrap me-3">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=96&q=80" alt="Selected"
+                            class="stat-card-img rounded-3 img-hover-zoom" loading="lazy" width="56" height="56">
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-0 text-uppercase small fw-600">Selected Students</h6>
+                        <h3 class="mb-0 fw-bold" style="color: var(--success);">{{ placed_students }}</h3>
+                        <small class="text-muted">{{ placement_rate }}% placement rate</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3 fw-600">Quick Actions</h5>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'jobs:create_drive' %}" class="btn btn-primary">+ Create New Drive</a>
+                <a href="{% url 'dashboard:manage_drives' %}" class="btn btn-success">Manage Drives</a>
+                <a href="{% url 'dashboard:manage_students' %}" class="btn btn-outline-primary">Manage Students</a>
+                <a href="{% url 'admin:index' %}" class="btn btn-outline-secondary" target="_blank">Django Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Recent Applications Table -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header text-white" style="background: var(--primary);">
+                    <h5 class="mb-0 fw-600">Recent Applications</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_applications %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Company / Drive</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for app in recent_applications %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ app.student.user.get_full_name }}</strong><br>
+                                        <small class="text-muted">{{ app.student.user.email }}</small>
+                                    </td>
+                                    <td>
+                                        {{ app.drive.company_name }}<br>
+                                        <small class="text-muted">{{ app.drive.job_title }}</small>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="badge bg-{% if app.status == 'applied' %}primary{% elif app.status == 'shortlisted' %}info{% elif app.status == 'selected' %}success{% else %}danger{% endif %}">
+                                            {{ app.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ app.created_at|date:"d M Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'applications:manage_applications' drive_id=app.drive_id %}"
+                                            class="btn btn-sm btn-outline-primary">Manage</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted p-4 mb-0">No applications yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Drives + Application Status -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header text-white" style="background: var(--secondary);">
+                    <h5 class="mb-0 fw-600">Recent Drives</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_drives %}
+                    <div class="list-group list-group-flush">
+                        {% for drive in recent_drives %}
+                        <a href="{% url 'applications:manage_applications' drive_id=drive.id %}"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ drive.company_name }}</strong><br>
+                                <small class="text-muted">{{ drive.job_title }} • {{ drive.drive_date|date:"d M Y"
+                                    }}</small>
+                            </div>
+                            <span class="badge rounded-pill bg-primary">{{ drive.applications.count }} apps</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted p-4 mb-0">No drives yet. <a href="{% url 'jobs:create_drive' %}">Create one</a>
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header text-white" style="background: var(--accent); color: #1f2937;">
+                    <h5 class="mb-0 fw-600">Application Status</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Applied</small>
+                            <small>{{ application_status.applied }}</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-primary"
+                                style="width: {% if total_applications > 0 %}{% widthratio application_status.applied total_applications 100 %}{% else %}0{% endif %}%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Shortlisted</small>
+                            <small>{{ application_status.shortlisted }}</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info"
+                                style="width: {% if total_applications > 0 %}{% widthratio application_status.shortlisted total_applications 100 %}{% else %}0{% endif %}%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Selected</small>
+                            <small>{{ application_status.selected }}</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success"
+                                style="width: {% if total_applications > 0 %}{% widthratio application_status.selected total_applications 100 %}{% else %}0{% endif %}%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-0">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Rejected</small>
+                            <small>{{ application_status.rejected }}</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-danger"
+                                style="width: {% if total_applications > 0 %}{% widthratio application_status.rejected total_applications 100 %}{% else %}0{% endif %}%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

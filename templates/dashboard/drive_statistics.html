@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Drive Statistics - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 mt-4">Drive Statistics</h1>
+    
+    <!-- Drive Info -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h4>{{ drive.company_name }}</h4>
+                    <p class="text-muted">{{ drive.job_title }} | {{ drive.location }}</p>
+                    <p><strong>Salary:</strong> {{ drive.salary }}</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p>
+                        <strong>Status:</strong> <span class="badge bg-primary">{{ drive.get_status_display }}</span><br>
+                        <strong>Drive Date:</strong> {{ drive.drive_date|date:"d M Y" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Total Applications</h6>
+                    <h2 class="text-primary">{{ total_applications }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Shortlisted</h6>
+                    <h2 class="text-info">{{ shortlisted_count }}</h2>
+                    <small class="text-muted">{% if total_applications > 0 %}{% widthratio shortlisted_count total_applications 100 %}{% else %}0{% endif %}%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Selected</h6>
+                    <h2 class="text-success">{{ selected_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Rejected</h6>
+                    <h2 class="text-danger">{{ rejected_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Application Status Distribution -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Application Status Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small><strong>Applied</strong></small>
+                            <small>{{ applied_count }}</small>
+                        </div>
+                        <div class="progress" style="height: 15px;">
+                            <div class="progress-bar bg-primary" style="width: {% if total_applications > 0 %}{% widthratio applied_count total_applications 100 %}{% else %}0{% endif %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small><strong>Shortlisted</strong></small>
+                            <small>{{ shortlisted_count }}</small>
+                        </div>
+                        <div class="progress" style="height: 15px;">
+                            <div class="progress-bar bg-info" style="width: {% if total_applications > 0 %}{% widthratio shortlisted_count total_applications 100 %}{% else %}0{% endif %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small><strong>Selected</strong></small>
+                            <small>{{ selected_count }}</small>
+                        </div>
+                        <div class="progress" style="height: 15px;">
+                            <div class="progress-bar bg-success" style="width: {% if total_applications > 0 %}{% widthratio selected_count total_applications 100 %}{% else %}0{% endif %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-0">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small><strong>Rejected</strong></small>
+                            <small>{{ rejected_count }}</small>
+                        </div>
+                        <div class="progress" style="height: 15px;">
+                            <div class="progress-bar bg-danger" style="width: {% if total_applications > 0 %}{% widthratio rejected_count total_applications 100 %}{% else %}0{% endif %}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Eligibility & Interest</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">
+                        <strong>Students Applied:</strong> {{ total_applications }}
+                    </p>
+                    <p class="mb-3">
+                        <strong>Eligible Students (Not Applied):</strong> {{ eligible_not_applied }}
+                    </p>
+                    <p class="mb-3">
+                        <strong>Selection Rate:</strong> 
+                        {% if total_applications > 0 %}
+                            {% widthratio selected_count total_applications 100 %}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Applications List -->
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Applications</h5>
+        </div>
+        <div class="card-body">
+            {% if applications %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Email</th>
+                                <th>Branch</th>
+                                <th>CGPA</th>
+                                <th>Status</th>
+                                <th>Applied</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                                <tr>
+                                    <td><strong>{{ app.student.user.get_full_name }}</strong></td>
+                                    <td>{{ app.student.user.email }}</td>
+                                    <td>{{ app.student.get_branch_display }}</td>
+                                    <td>{{ app.student.cgpa }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if app.status == 'applied' %}primary{% elif app.status == 'shortlisted' %}info{% elif app.status == 'selected' %}success{% else %}danger{% endif %}">
+                                            {{ app.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ app.created_at|date:"d M Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'applications:update_application_status' app.id %}" class="btn btn-sm btn-primary">
+                                            Update
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No applications yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="{% url 'dashboard:manage_drives' %}" class="btn btn-outline-secondary">Back to Drives</a>
+        <a href="{% url 'applications:manage_applications' drive_id=drive.id %}" class="btn btn-outline-primary">Manage Applications</a>
+    </div>
+</div>
+{% endblock %}

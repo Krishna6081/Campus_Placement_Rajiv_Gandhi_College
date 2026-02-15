@@ -1,0 +1,150 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="hero-banner"
+    style="background: linear-gradient(135deg, #003366 0%, #0066cc 100%); color: white; padding: 80px 0;">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold mb-4">Welcome to Rajiv Gandhi College</h1>
+        <p class="lead mb-4">Excellence in Computer Education Since 1999</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'college:programs' %}" class="btn btn-light btn-lg">Explore Programs</a>
+            <a href="{% url 'college:admissions' %}" class="btn btn-outline-light btn-lg">Apply Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="college-section bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card card-hover border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-book-fill text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Programs</h5>
+                    <p class="text-muted small">BCA, BCS, MSc CS</p>
+                    <a href="{% url 'college:programs' %}" class="btn btn-sm btn-college-primary mt-auto">Learn More</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-hover border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-clipboard-check-fill text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Admissions</h5>
+                    <p class="text-muted small">Join our college</p>
+                    <a href="{% url 'college:admissions' %}" class="btn btn-sm btn-college-primary mt-auto">Apply
+                        Now</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-hover border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-people-fill text-info" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Faculty</h5>
+                    <p class="text-muted small">Expert educators</p>
+                    <a href="{% url 'college:faculty' %}" class="btn btn-sm btn-college-primary mt-auto">Meet
+                        Faculty</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-hover border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-telephone-fill text-warning" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5>Contact</h5>
+                    <p class="text-muted small">Get in touch</p>
+                    <a href="{% url 'college:contact' %}" class="btn btn-sm btn-college-primary mt-auto">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Introduction -->
+<section class="college-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">About Our College</h2>
+                <p class="lead">Rajiv Gandhi College of Computer Science & Management, Nanded, is a premier institution
+                    recognized by the Government of Maharashtra and affiliated to Swami Ramanand Teerth Marathwada
+                    University.</p>
+                <p>We are committed to providing quality education in the field of Information Technology, Computer
+                    Science, and Management. Our focus is on developing skilled professionals ready for the challenges
+                    of the modern technology industry.</p>
+                <a href="{% url 'college:about' %}" class="btn btn-college-primary">Read More</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="bi bi-building" style="font-size: 15rem; color: #003366; opacity: 0.1;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Highlights -->
+<section class="college-section" style="background: linear-gradient(135deg, #f8f9 fa 0%, #e9ecef 100%);">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Why Choose Us</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Courses Offered</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Students Enrolled</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Expert Faculty</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Access -->
+<section class="college-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3"><i class="bi bi-images text-primary"></i> Gallery</h4>
+                        <p class="text-muted">Explore our campus through photos of events, facilities, and student
+                            activities.</p>
+                        <a href="{% url 'college:gallery' %}" class="btn btn-outline-primary">View Gallery</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3"><i class="bi bi-chat-square-text text-success"></i> Feedback</h4>
+                        <p class="text-muted">Share your experience and read what others have to say about us.</p>
+                        <a href="{% url 'college:feedback' %}" class="btn btn-outline-success">Give Feedback</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block content %}
+<div class="college-section">
+    <div class="container">
+        <h1 class="section-title">Campus Facilities</h1>
+        <p class="lead mb-5">Our state-of-the-art infrastructure provides the perfect environment for learning and
+            growth.</p>
+
+        {% if facilities %}
+        <div class="row g-4">
+            {% for facility in facilities %}
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    {% if facility.image %}
+                    <img src="{{ facility.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;"
+                        alt="{{ facility.name }}">
+                    {% endif %}
+                    <div class="card-body p-4">
+                        <h4 class="card-title">
+                            {% if facility.icon_class %}
+                            <i class="{{ facility.icon_class }} text-primary me-2"></i>
+                            {% endif %}
+                            {{ facility.name }}
+                        </h4>
+                        <p class="card-text">{{ facility.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Default Facilities -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-building text-primary me-2"></i> College Building</h4>
+                        <p class="mb-0">Modern, well-maintained building with spacious corridors and adequate
+                            ventilation. Provides a comfortable learning environment for students.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-pc-display text-success me-2"></i> Computer Labs</h4>
+                        <p class="mb-0">Fully equipped computer laboratories with latest hardware and software.
+                            High-speed internet connectivity for practical sessions and projects.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-book text-info me-2"></i> Library</h4>
+                        <p class="mb-0">Well-stocked library with extensive collection of books, journals, and digital
+                            resources. Quiet reading area and access to e-learning materials.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-door-open text-warning me-2"></i> Classrooms</h4>
+                        <p class="mb-0">Spacious, air-conditioned classrooms with modern teaching aids including
+                            projectors and smart boards for effective learning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-people text-danger me-2"></i> Seminar Hall</h4>
+                        <p class="mb-0">Multipurpose seminar hall equipped with audio-visual facilities. Hosts seminars,
+                            workshops, guest lectures, and cultural events.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-trophy text-success me-2"></i> Sports Facilities</h4>
+                        <p class="mb-0">Outdoor and indoor sports facilities for physical fitness. Encourages students
+                            to participate in various sports and games.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-wifi text-primary me-2"></i> Wi-Fi Campus</h4>
+                        <p class="mb-0">High-speed Wi-Fi connectivity across the entire campus. Enables students to
+                            access online resources and digital learning platforms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-hover h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4><i class="bi bi-cup-hot text-info me-2"></i> Canteen</h4>
+                        <p class="mb-0">Hygienic canteen providing quality food and beverages at affordable prices.
+                            Comfortable seating area for students and staff.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

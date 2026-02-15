@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Applications - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 mt-4">Manage Applications</h1>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5>{{ drive.company_name }}</h5>
+                    <p class="text-muted">{{ drive.job_title }} | {{ drive.location }}</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="{% url 'applications:manage_applications' drive_id=drive.id %}" class="btn btn-outline-primary">All</a>
+                    {% for status_code, status_name in status_choices %}
+                        <a href="?status={{ status_code }}" class="btn btn-outline-primary {% if current_status == status_code %}active{% endif %}">
+                            {{ status_name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Total Applications</h5>
+                    <h3 class="text-primary">{{ total_applications }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Shortlisted</h5>
+                    <h3 class="text-info">{{ shortlisted_count }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Selected</h5>
+                    <h3 class="text-success">{{ selected_count }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Rejected</h5>
+                    <h3 class="text-danger">{{ rejected_count }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Applications List -->
+    {% if applications %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>CGPA</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                        <tr>
+                            <td>
+                                <strong>{{ application.student.user.get_full_name }}</strong><br>
+                                <small class="text-muted">{{ application.student.branch }} - {{ application.student.roll_no }}</small>
+                            </td>
+                            <td>{{ application.student.user.email }}</td>
+                            <td>{{ application.student.cgpa }}</td>
+                            <td>
+                                <span class="badge bg-{% if application.status == 'applied' %}primary{% elif application.status == 'shortlisted' %}info{% elif application.status == 'selected' %}success{% else %}danger{% endif %}">
+                                    {{ application.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ application.created_at|date:"d M Y" }}</td>
+                            <td>
+                                <a href="{% url 'applications:update_application_status' application.id %}" class="btn btn-sm btn-primary">
+                                    Update
+                                </a>
+                                <a href="{% url 'users:student_profile' %}" class="btn btn-sm btn-outline-secondary" target="_blank">
+                                    View Profile
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <h5>No applications</h5>
+            <p class="text-muted">No applications found for the selected status.</p>
+        </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="{% url 'dashboard:drive_statistics' pk=drive.id %}" class="btn btn-secondary">
+            View Statistics
+        </a>
+        <a href="{% url 'dashboard:manage_drives' %}" class="btn btn-outline-secondary">
+            Back to Drives
+        </a>
+    </div>
+</div>
+{% endblock %}

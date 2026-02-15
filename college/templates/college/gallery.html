@@ -1,0 +1,229 @@
+{% extends 'college/base_college.html' %}
+{% load static %}
+
+{% block extra_css %}
+{{ block.super }}
+<style>
+    .gallery-img {
+        height: 250px;
+        object-fit: cover;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-img:hover {
+        transform: scale(1.05);
+    }
+
+    .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox-content {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        color: white;
+        font-size: 40px;
+        cursor: pointer;
+    }
+
+    /* New styles for card hover effect and animation */
+    .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .animate-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="college-section" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); min-height: 100vh;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="section-title mb-2">Photo Gallery</h1>
+                <p class="lead">Explore our vibrant campus life and events</p>
+            </div>
+            {% if user.is_staff %}
+            <div>
+                <a href="{% url 'college:gallery_create' %}" class="btn btn-college-primary">
+                    <i class="bi bi-cloud-upload"></i> Upload Image
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!--Category Filter -->
+        <div class="mb-4">
+            <div class="btn-group" role="group">
+                <a href="{% url 'college:gallery' %}"
+                    class="btn {% if not selected_category %}btn-college-primary{% else %}btn-outline-primary{% endif %}">
+                    All
+                </a>
+                {% for cat_value, cat_label in categories %}
+                <a href="{% url 'college:gallery' %}?category={{ cat_value }}"
+                    class="btn {% if selected_category == cat_value %}btn-college-primary{% else %}btn-outline-primary{% endif %}">
+                    {{ cat_label }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        {% if images %}
+        <div class="row g-3">
+            {% for image in images %}
+            <div class="col-md-4 col-sm-6 mb-4 animate-on-scroll">
+                <div class="card card-hover h-100 shadow border-0 overflow-hidden position-relative">
+                    <img src="{{ image.image.url }}" class="card-img-top" alt="{{ image.title }}"
+                        style="height: 250px; object-fit: cover; cursor: pointer;"
+                        onclick="openLightbox('{{ image.image.url }}', '{{ image.title }}', '{{ image.description }}')">
+                    <div class="card-body p-3">
+                        <h6 class="mb-1">{{ image.title }}</h6>
+                        <p class="text-muted small mb-0">{{ image.get_category_display }}</p>
+                        {% if image.description %}
+                        <p class="small mt-2 mb-0">{{ image.description|truncatewords:15 }}</p>
+                        {% endif %}
+
+                        {% if user.is_staff %}
+                        <div class="mt-2 pt-2 border-top d-flex gap-2">
+                            <a href="{% url 'college:gallery_edit' image.pk %}"
+                                class="btn btn-sm btn-outline-primary flex-fill">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-danger flex-fill"
+                                onclick="deleteImage({{ image.pk }}, '{{ image.title }}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i> No images available in this category. Check back soon!
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteName"></strong>?</p>
+                <p class="text-muted small">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" class="lightbox-content">
+    <div id="lightbox-caption" class="lightbox-caption">
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-description"></p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function openLightbox(imgSrc, title, description) {
+        document.getElementById('lightbox').classList.add('active');
+        document.getElementById('lightbox-img').src = imgSrc;
+        document.getElementById('lightbox-title').textContent = title;
+        document.getElementById('lightbox-description').textContent = description;
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+
+    function deleteImage(id, title) {
+        document.getElementById('deleteName').textContent = title;
+        document.getElementById('deleteForm').action = `/college/gallery/${id}/delete/`;
+        new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeLightbox();
+        }
+    });
+
+    // Intersection Observer for scroll animations
+    document.addEventListener('DOMContentLoaded', function () {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+    });
+</script>
+{% endblock %}

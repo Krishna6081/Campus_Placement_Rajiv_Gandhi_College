@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}College Information - Rajiv Gandhi College, Nanded{% endblock %}
+
+{% block content %}
+<div class="college-info-page">
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h1 class="college-info-main-title">Rajiv Gandhi College</h1>
+        <p class="lead text-muted">of Computer Science &amp; Management</p>
+        <p class="text-muted small">D.T.E. Code 02735 &nbsp;|&nbsp; Vidyut Nagar, Nanded – 431 605 (M.S.)</p>
+    </div>
+
+    <!-- About + Campus image -->
+    <section class="mb-5">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-5">
+                    <div class="college-info-img-wrap rounded-start overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="Campus building" class="img-fluid img-hover-zoom" loading="lazy" width="800" height="500">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h4 mb-3 d-flex align-items-center">
+                            <span class="college-info-icon me-2"><i class="bi bi-info-circle"></i></span>
+                            About the College
+                        </h2>
+                        <p class="text-secondary mb-0">Prabhavati Shikshan Prasarak Mandal is a leading trust in the field of education, rural development and child labour education since 1997. Rajiv Gandhi College, Nanded — recognised by the Government of Maharashtra and affiliated to Swami Ramanand Teerth Marathwada University, Nanded — was established in 2001. It is today one of the fast-developing institutions in Information Technology, Management and Journalism. The institute aims to impart modern education in these areas to create technically skilled manpower for industry, corporate and media, and to nurture responsible citizens. The college provides a healthy environment for academic, co-curricular and extra-curricular development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classroom image + Vision & Mission -->
+    <div class="row g-4 mb-5 align-items-stretch">
+        <div class="col-lg-4 d-none d-lg-block">
+            <div class="card border-0 shadow-sm h-100 overflow-hidden">
+                <div class="college-info-img-wrap overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&q=80" alt="Library and learning" class="img-fluid img-hover-zoom" loading="lazy" width="500" height="320" style="object-fit: cover; min-height: 100%;">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="row g-4 h-100">
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h5 mb-3 d-flex align-items-center">
+                                <span class="college-info-icon college-info-icon-vision me-2"><i class="bi bi-eye"></i></span>
+                                Vision
+                            </h2>
+                            <p class="text-secondary mb-0 small">To be one of the premier institutions that provide quality education and help students gain contemporary knowledge, skills, values and sensitivity through a safe, affordable and accessible academic and research environment.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h5 mb-3 d-flex align-items-center">
+                                <span class="college-info-icon college-info-icon-mission me-2"><i class="bi bi-bullseye"></i></span>
+                                Mission
+                            </h2>
+                            <ul class="text-secondary mb-0 ps-3 small">
+                                <li>To facilitate global exchange initiatives and collaborations.</li>
+                                <li>To encourage connectivity between research, technology and employability.</li>
+                                <li>To enhance life skills through value-based education.</li>
+                                <li>To develop the college as a lifelong learning centre for students.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Infrastructure image section -->
+    <section class="mb-5">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <div class="row g-0 align-items-center flex-md-row-reverse">
+                <div class="col-lg-5">
+                    <div class="college-info-img-wrap rounded-end overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80" alt="Modern workspace and infrastructure" class="img-fluid img-hover-zoom" loading="lazy" width="800" height="500">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h4 mb-3 d-flex align-items-center">
+                            <span class="college-info-icon me-2"><i class="bi bi-grid-3x3-gap"></i></span>
+                            Infrastructure
+                        </h2>
+                        <p class="text-secondary mb-0">The college offers well-equipped computer labs, a central library, Wi‑Fi across campus, modern classrooms, and dedicated placement support. We focus on a healthy environment for academic, co-curricular and extra-curricular development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Offered -->
+    <section class="mb-5">
+        <h2 class="h4 mb-3 d-flex align-items-center">
+            <span class="college-info-icon me-2"><i class="bi bi-journal-bookmark"></i></span>
+            Courses Offered
+        </h2>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-code-slash text-primary fs-4 d-block mb-2"></i>
+                        <h3 class="h6 mb-1">BCA</h3>
+                        <p class="small text-muted mb-0">Bachelor of Computer Applications</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-cpu text-primary fs-4 d-block mb-2"></i>
+                        <h3 class="h6 mb-1">Computer Science &amp; Management</h3>
+                        <p class="small text-muted mb-0">IT and Management programmes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-megaphone text-primary fs-4 d-block mb-2"></i>
+                        <h3 class="h6 mb-1">Journalism</h3>
+                        <p class="small text-muted mb-0">Media and communication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments -->
+    <section class="mb-5">
+        <h2 class="h4 mb-3 d-flex align-items-center">
+            <span class="college-info-icon me-2"><i class="bi bi-building"></i></span>
+            Departments
+        </h2>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-laptop text-primary mt-1"></i>
+                            <div>
+                                <strong>Computer Science</strong>
+                                <p class="small text-muted mb-0">IT &amp; Applications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-briefcase text-primary mt-1"></i>
+                            <div>
+                                <strong>Management</strong>
+                                <p class="small text-muted mb-0">Business &amp; Administration</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-newspaper text-primary mt-1"></i>
+                            <div>
+                                <strong>Journalism</strong>
+                                <p class="small text-muted mb-0">Media &amp; Communication</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-people text-primary mt-1"></i>
+                            <div>
+                                <strong>Placement Cell</strong>
+                                <p class="small text-muted mb-0">Careers &amp; Industry Link</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infrastructure -->
+    <section class="mb-5">
+        <h2 class="h4 mb-3 d-flex align-items-center">
+            <span class="college-info-icon me-2"><i class="bi bi-grid-3x3-gap"></i></span>
+            Infrastructure Highlights
+        </h2>
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3">
+                    <i class="bi bi-pc-display-horizontal text-primary fs-3"></i>
+                    <p class="small mb-0 mt-2">Labs</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3">
+                    <i class="bi bi-book text-primary fs-3"></i>
+                    <p class="small mb-0 mt-2">Library</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3">
+                    <i class="bi bi-wifi text-primary fs-3"></i>
+                    <p class="small mb-0 mt-2">Wi-Fi</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3">
+                    <i class="bi bi-mortarboard text-primary fs-3"></i>
+                    <p class="small mb-0 mt-2">Classrooms</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3">
+                    <i class="bi bi-person-workspace text-primary fs-3"></i>
+                    <p class="small mb-0 mt-2">Placement Support</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3">
+                    <i class="bi bi-activity text-primary fs-3"></i>
+                    <p class="small mb-0 mt-2">Activities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliation & Accreditation -->
+    <section class="mb-4">
+        <div class="card border-0 shadow-sm bg-light">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3 d-flex align-items-center">
+                    <span class="college-info-icon me-2"><i class="bi bi-award"></i></span>
+                    Affiliation &amp; Recognition
+                </h2>
+                <ul class="mb-0 text-secondary">
+                    <li>Recognised by the <strong>Government of Maharashtra</strong>.</li>
+                    <li>Affiliated to <strong>Swami Ramanand Teerth Marathwada University (S.R.T.M. University), Nanded</strong>.</li>
+                    <li>D.T.E. Code: <strong>02735</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="text-center py-3">
+        <a href="https://rgcnanded.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Official Website</a>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary ms-2">Back to Home</a>
+    </div>
+</div>
+</div>
+{% endblock %}

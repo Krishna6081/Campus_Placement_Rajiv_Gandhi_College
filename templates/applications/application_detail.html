@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Application Details - Campus Placement Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Application Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <h4>{{ application.drive.company_name }}</h4>
+                            <h6 class="text-muted">{{ application.drive.job_title }}</h6>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <span class="badge bg-{% if application.status == 'applied' %}primary{% elif application.status == 'shortlisted' %}info{% elif application.status == 'selected' %}success{% else %}danger{% endif %} fs-6">
+                                {{ application.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted">Applied Date</label>
+                            <p class="h6">{{ application.created_at|date:"d M Y, H:i" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted">Last Updated</label>
+                            <p class="h6">{{ application.updated_at|date:"d M Y, H:i" }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted">Job Type</label>
+                            <p class="h6">{{ application.drive.get_job_type_display }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted">Location</label>
+                            <p class="h6">{{ application.drive.location }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h5>Job Description</h5>
+                    <p>{{ application.drive.description }}</p>
+                    
+                    <hr>
+                    
+                    {% if application.interview_date %}
+                        <div class="alert alert-info">
+                            <h6 class="alert-heading">Interview Scheduled</h6>
+                            <p class="mb-2">
+                                <strong>Date & Time:</strong> {{ application.interview_date|date:"d M Y, H:i" }}
+                            </p>
+                            <p class="mb-0">
+                                <strong>Location:</strong> {{ application.interview_location }}
+                            </p>
+                        </div>
+                    {% endif %}
+                    
+                    {% if application.result_notes %}
+                        <div class="alert alert-secondary">
+                            <h6 class="alert-heading">Additional Notes</h6>
+                            <p class="mb-0">{{ application.result_notes }}</p>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'applications:my_applications' %}" class="btn btn-secondary">Back to Applications</a>
+                        {% if application.status == 'applied' %}
+                            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#withdrawModal">
+                                Withdraw Application
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Job Details</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">
+                        <strong>Salary:</strong> {{ application.drive.salary }}<br>
+                        <strong>Min CGPA:</strong> {{ application.drive.eligibility_cgpa }}<br>
+                        <strong>Eligible Branches:</strong> {{ application.drive.branches_eligible }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Withdraw Modal -->
+    <div class="modal fade" id="withdrawModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Withdraw Application</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to withdraw your application for <strong>{{ application.drive.company_name }}</strong>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form method="post" action="{% url 'applications:withdraw_application' application.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Withdraw</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,611 @@
+/* Campus Placement Portal - Professional Theme */
+/* Color Palette: Primary #1e3a8a, Secondary #0f766e, Accent #f59e0b, Background #f3f4f6 */
+
+:root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --primary-dark: #1e40af;
+    --secondary: #0f766e;
+    --secondary-light: #14b8a6;
+    --accent: #f59e0b;
+    --accent-light: #fbbf24;
+    --background: #f3f4f6;
+    --card-bg: #ffffff;
+    --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --info: #0e7490;
+    --border-radius: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --transition: all 0.2s ease;
+}
+
+/* Global */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--background);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #374151;
+}
+
+main {
+    flex: 1;
+    padding-top: 1rem;
+}
+
+/* Navbar (below college header) */
+.navbar {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    padding: 0.5rem 0;
+    transition: var(--transition);
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff !important;
+    letter-spacing: -0.02em;
+}
+
+.navbar-brand:hover {
+    color: var(--accent-light) !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    background: var(--card-bg);
+}
+
+.card:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.card-header {
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Stats cards (dashboard) */
+.card-stats {
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    border: none;
+    overflow: hidden;
+}
+
+.card-stats:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.card-stats .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.card-stats .stat-icon.primary { background: rgba(30, 58, 138, 0.12); color: var(--primary); }
+.card-stats .stat-icon.secondary { background: rgba(15, 118, 110, 0.12); color: var(--secondary); }
+.card-stats .stat-icon.accent { background: rgba(245, 158, 11, 0.12); color: var(--accent); }
+.card-stats .stat-icon.success { background: rgba(5, 150, 105, 0.12); color: var(--success); }
+
+/* Buttons */
+.btn {
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-secondary, .btn-outline-secondary {
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-secondary:hover, .btn-outline-secondary:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: #fff;
+}
+
+.btn-success {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-success:hover {
+    background: var(--secondary-light);
+    border-color: var(--secondary-light);
+}
+
+.btn-warning {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1f2937;
+}
+
+.btn-warning:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+}
+
+/* Tables */
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+}
+
+.table tbody tr {
+    transition: var(--transition);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(30, 58, 138, 0.04);
+}
+
+.table tbody td {
+    padding: 0.75rem 1rem;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(30, 58, 138, 0.06);
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: var(--border-radius);
+    border: 1px solid #d1d5db;
+    padding: 0.5rem 0.75rem;
+    transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.35rem;
+}
+
+/* Alerts */
+.alert {
+    border-radius: var(--border-radius);
+    border: none;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 1.5rem 0;
+    font-size: 0.875rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Drive/Job cards */
+.drive-card {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.drive-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Progress bars */
+.progress {
+    background-color: #e5e7eb;
+    border-radius: 10px;
+    height: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* Badges */
+.badge {
+    padding: 0.35rem 0.65rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+/* List groups */
+.list-group-item-action:hover {
+    background-color: rgba(30, 58, 138, 0.06);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar-collapse {
+        padding-top: 0.5rem;
+    }
+    
+    .display-4 {
+        font-size: 1.75rem;
+    }
+    
+    .card-stats .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+/* Utility */
+.shadow-sm-hover:hover {
+    box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* ========== College branding: Navy + White header, Deep Blue footer ========== */
+:root {
+    --college-navy: #0f172a;
+    --college-navy-light: #1e293b;
+    --college-deep-blue: #0c1929;
+    --college-white: #ffffff;
+}
+
+/* Wrapper: normal flow, header scrolls with page */
+.college-header-nav-wrapper {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* College Header - professional academic, navy + white */
+.college-header {
+    background: linear-gradient(135deg, var(--college-navy) 0%, #1e3a5f 100%);
+    color: var(--college-white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.college-header-tagline {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.college-header-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--college-white);
+    letter-spacing: -0.02em;
+}
+
+.college-header-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.college-header-code {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.college-logo-placeholder {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    color: var(--college-white);
+}
+
+.college-header-meta {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.college-header-link {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: underline;
+}
+
+.college-header-link:hover {
+    color: var(--college-white);
+}
+
+/* College Footer - deep blue, white text */
+.college-footer {
+    background: linear-gradient(180deg, var(--college-deep-blue) 0%, var(--college-navy) 100%);
+    color: var(--college-white);
+    font-size: 0.875rem;
+}
+
+.college-footer-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--college-white);
+    margin-bottom: 0.75rem;
+}
+
+.college-footer-text {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+}
+
+.college-footer-links a,
+.college-footer-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+}
+
+.college-footer-links a:hover,
+.college-footer-link:hover {
+    color: var(--college-white);
+    text-decoration: underline;
+}
+
+.college-footer-links li {
+    margin-bottom: 0.35rem;
+}
+
+.college-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* College Info page */
+.college-info-main-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.college-info-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: rgba(30, 58, 138, 0.12);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.college-info-icon-vision {
+    background: rgba(15, 118, 110, 0.12);
+    color: var(--secondary);
+}
+
+.college-info-icon-mission {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .college-header-title {
+        font-size: 1.1rem;
+    }
+    .college-header-subtitle {
+        font-size: 0.8rem;
+    }
+    .college-logo-placeholder {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 1.5rem;
+    }
+    .college-info-main-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========== Royalty-free images & visual enhancements ========== */
+/* Hero: full-width background, overlay, white text */
+.hero-section {
+    position: relative;
+    background-image: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0 calc(-50vw + 50%);
+    width: 100vw;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.min-vh-60 {
+    min-height: 60vh;
+}
+
+.hero-title,
+.hero-lead,
+.hero-text {
+    color: #fff;
+}
+
+.hero-text a.hero-link {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: underline;
+}
+
+.hero-text a.hero-link:hover {
+    color: #fff;
+}
+
+.hero-visual {
+    max-width: 100%;
+}
+
+/* Image hover zoom */
+.img-hover-zoom-wrap {
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+}
+
+.img-hover-zoom {
+    transition: transform 0.35s ease;
+}
+
+.img-hover-zoom:hover {
+    transform: scale(1.05);
+}
+
+/* Card hover lift + shadow */
+.card-hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+}
+
+/* Job cards: thumbnail */
+.job-card-img-wrap {
+    height: 160px;
+    background: var(--background);
+}
+
+.job-card-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.job-card .card-body {
+    padding: 1rem 1.25rem;
+}
+
+/* Dashboard header background */
+.dashboard-header-bg {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+}
+
+/* Dashboard stat card images */
+.stat-img-wrap {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+}
+
+.stat-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* College info page: light textured background */
+.college-info-page {
+    background-color: var(--background);
+}
+
+.college-info-img-wrap {
+    line-height: 0;
+}
+
+.college-info-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Responsive: hero and images */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: auto;
+    }
+    .min-vh-60 {
+        min-height: auto;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    .job-card-img-wrap {
+        height: 140px;
+    }
+}
